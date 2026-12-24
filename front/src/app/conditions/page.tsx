@@ -1,9 +1,12 @@
 "use client";
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { Box, Button, Flex, Input, Text, chakra } from "@chakra-ui/react";
+import { FaHome } from "react-icons/fa";
 import { formatInTimeZone } from "date-fns-tz";
 import { isAxiosError } from "axios";
 import { useDeviceCondition, type ConditionPeriod } from "~/hooks/device_condition";
+import { pagesPath } from "~/lib/$path";
 import { parseConditionDate, PRESETS, rangeError } from "~/lib/condition-range";
 import { Title } from "~/components/Title";
 import { ConditionGraph } from "~/components/ConditionGraph";
@@ -40,6 +43,15 @@ export default function ConditionDetailPage() {
     <Flex flexDir="column" alignItems="center" px={4} py={8}>
       <Title />
       <Box w="full" maxW="1000px" mt={8}>
+        <Flex mb={4} gap={3} justifyContent="space-between" alignItems="center" flexWrap="wrap">
+          <Flex as="nav" aria-label="パンくず" gap={2} alignItems="center" fontSize="sm">
+            <Link href={pagesPath.$url()} aria-label="ホーム">
+              <FaHome size={24} aria-hidden="true" />
+            </Link>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">温湿度の履歴</span>
+          </Flex>
+        </Flex>
         <Text as="h2" fontSize="2xl" fontWeight="bold" mb={2}>温湿度の履歴</Text>
         <Text color="gray.600" mb={4}>日本時間（JST）で表示しています。1回に指定できる期間は最大31日です。</Text>
         <Flex gap={2} flexWrap="wrap" role="group" aria-label="表示期間">
